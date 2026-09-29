@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR" data-desafio-root=".">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Desafio bônus Perimetr · Extração e Análise de Dados · FGV." />
+    <meta name="author" content="Matheus C. Pestana" />
+    <title>Desafio Perimetr · Extração e Análise de Dados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css" />
+    <link rel="stylesheet" href="./style.css?v=20260929-1" />
+    <script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] }, options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] } };</script>
+    <script defer src="https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script>
+    <script defer src="./app.js?v=20260929-2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Ir para o desafio</a>
+    <main class="page-shell">
+      <header class="dossier-head">
+        <div class="topline">
+          <span>FGV · Extração e Análise de Dados</span>
+          <span class="topline-center">Дело № 42 · Arquivo de simulação</span>
+          <span>Prof. Matheus C. Pestana</span>
+        </div>
+        <div class="title-grid">
+          <div class="title-block">
+            <p class="kicker">Desafio bônus · até 1,0 ponto na A1</p>
+            <h1>Perimetr</h1>
+            <p class="cyrillic" lang="ru">ПЕРИМЕТР · СИСТЕМА КОНТРОЛЯ</p>
+            <p class="lede">Janelas de 15 minutos, sensores dispersos e uma única pergunta: o sistema entrou em modo armado? Treine um classificador, preveja o teste oculto e entregue o caderno. Todos os registros são sintéticos.</p>
+          </div>
+          <aside class="stamp" aria-label="Prazo de entrega: sexta-feira, 02/10/2026, às 23h59, sem adiamentos">
+            <span class="stamp-label">Prazo</span>
+            <strong>02.10.2026</strong>
+            <span class="stamp-time">23:59</span>
+            <span class="stamp-foot">sem adiamento</span>
+          </aside>
+        </div>
+        <ol class="grade-strip" aria-label="Pontuação do desafio">
+          <li><span class="grade-value">+0,25</span><span class="grade-rule">Caderno entregue no prazo</span></li>
+          <li><span class="grade-value">+0,50</span><span class="grade-rule">Acurácia no teste oculto ≥ 85%</span></li>
+          <li><span class="grade-value">+1,00</span><span class="grade-rule">Acurácia no teste oculto ≥ 87,5%</span></li>
+        </ol>
+      </header>
+
+      <section id="identification" class="identification" aria-labelledby="identification-title">
+        <div class="identification-copy">
+          <p class="section-kicker">Форма 1 · Identificação</p>
+          <h2 id="identification-title">Ficha do analista</h2>
+          <p>Seu nome e sua matrícula entram automaticamente no arquivo de entrega. A página não envia nada sozinha: ao final, você baixa o <code>.ipynb</code> e entrega pelo canal indicado em aula.</p>
+          <p class="assessment-rule"><strong>Regra de consulta.</strong> É proibida a utilização de IA neste desafio. Se for utilizada, o bônus será zerado. São permitidos exclusivamente o GitHub, o <a href="https://noai.duckduckgo.com" target="_blank" rel="noreferrer">noai.duckduckgo.com</a>, a documentação de <a href="https://pandas.pydata.org/docs/" target="_blank" rel="noreferrer">pandas</a>, <a href="https://numpy.org/doc/" target="_blank" rel="noreferrer">NumPy</a>, <a href="https://matplotlib.org/stable/" target="_blank" rel="noreferrer">Matplotlib</a>, <a href="https://altair-viz.github.io/" target="_blank" rel="noreferrer">Altair</a> e <a href="https://scikit-learn.org/stable/" target="_blank" rel="noreferrer">scikit-learn</a>, Stack Overflow e YouTube.</p>
+        </div>
+        <form id="student-form">
+          <label class="full-width">Nome completo<input id="student-name" name="name" autocomplete="name" required /></label>
+          <label class="full-width">Matrícula<input id="student-id" name="student-id" inputmode="numeric" autocomplete="off" required /></label>
+          <p class="form-note">Use o navegador em tela cheia e mantenha a conexão ativa enquanto o ambiente Python é preparado.</p>
+          <button id="open-button" class="button primary" type="submit">Abrir dossiê →</button>
+        </form>
+      </section>
+
+      <section id="workspace" hidden aria-live="polite">
+        <div class="workspace-bar">
+          <div class="workspace-identity"><p class="section-kicker">Dossiê em análise</p><p id="exam-label" class="exam-label">Desafio Perimetr</p><p id="student-label" class="student-label"></p></div>
+          <div class="actions" aria-label="Ações do desafio"><button id="prepare-button" class="button primary" type="button">Preparar ambiente Python</button><button id="save-button" class="button text-button" type="button">Salvar rascunho</button><button id="export-button" class="button export-button" type="button">Baixar entrega .ipynb</button></div>
+        </div>
+        <div id="runtime-status" class="runtime-status" role="status">O ambiente ainda não foi iniciado. Ao preparar, o navegador carrega Python e as bibliotecas da disciplina.</div>
+        <div class="exam-tools">
+          <p><strong>Modo de trabalho.</strong> Use “Executar” em cada célula. Os arquivos do desafio já estão disponíveis em <code>dados/</code>.</p>
+          <details id="dictionary-menu" class="dictionary-menu"><summary>Dicionário de dados <span aria-hidden="true">+</span></summary><div id="dictionary-content" class="dictionary-content">Abra para consultar os campos da base.</div></details>
+        </div>
+        <section id="notebook" class="notebook" aria-label="Caderno do desafio"></section>
+      </section>
+      <footer class="footer-note"><span>Arquivo de simulação · registros inteiramente sintéticos</span><span>Prof. Matheus C. Pestana · FGV</span></footer>
+    </main>
+  </body>
+</html>
