@@ -559,6 +559,11 @@ function exportNotebook() {
 $("#student-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const examKey = $("#exam-select").value;
+  if (examKey === "segunda-chamada") {
+    // Prova objetiva com página própria (identificação e senha ficam lá).
+    location.href = asset("segunda-chamada/");
+    return;
+  }
   if (examKey === "gabarito") {
     $("#student-label").textContent = "Soluções de referência · consulta livre";
     $("#identification").hidden = true;
@@ -597,18 +602,22 @@ $("#export-button").addEventListener("click", exportNotebook);
 function updateExamSelection() {
   const selected = $("#exam-select").value;
   const isGabarito = selected === "gabarito";
-  document.querySelectorAll(".identity-field").forEach((field) => { field.hidden = isGabarito; });
-  $("#student-name").required = !isGabarito;
-  $("#student-id").required = !isGabarito;
-  $("#access-password").closest("label").hidden = isGabarito;
-  $("#access-password").required = !isGabarito;
-  $("#access-password-note").hidden = isGabarito;
+  const isSegundaChamada = selected === "segunda-chamada";
+  const semIdentificacao = isGabarito || isSegundaChamada;
+  document.querySelectorAll(".identity-field").forEach((field) => { field.hidden = semIdentificacao; });
+  $("#student-name").required = !semIdentificacao;
+  $("#student-id").required = !semIdentificacao;
+  $("#access-password").closest("label").hidden = semIdentificacao;
+  $("#access-password").required = !semIdentificacao;
+  $("#access-password-note").hidden = semIdentificacao;
   $("#access-error").hidden = true;
-  $("#assessment-rule").hidden = isGabarito;
-  $("#open-button").textContent = isGabarito ? "Abrir gabarito →" : (selected === "festival" ? "Abrir simulado →" : "Abrir caderno de prova →");
+  $("#assessment-rule").hidden = semIdentificacao;
+  $("#open-button").textContent = isGabarito ? "Abrir gabarito →" : isSegundaChamada ? "Abrir segunda chamada →" : (selected === "festival" ? "Abrir simulado →" : "Abrir caderno de prova →");
   $("#intro-description").textContent = isGabarito
     ? "Soluções, respostas comentadas e resultados da prova CyberSyn. Abra sem identificação e consulte ou execute as células."
-    : "Seu nome e sua matrícula entram automaticamente no arquivo de entrega ao final. Esta prova não envia nada sozinha.";
+    : isSegundaChamada
+      ? "Segunda chamada da A1: dez questões de múltipla escolha, feitas direto no navegador. Nome e matrícula são pedidos na página da prova."
+      : "Seu nome e sua matrícula entram automaticamente no arquivo de entrega ao final. Esta prova não envia nada sozinha.";
   $("#save-button").hidden = isGabarito;
   $("#export-button").textContent = isGabarito ? "Baixar gabarito .ipynb" : "Baixar entrega .ipynb";
 }

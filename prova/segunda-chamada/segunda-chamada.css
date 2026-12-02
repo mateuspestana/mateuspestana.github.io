@@ -1,0 +1,84 @@
+/* Complemento da prova objetiva (segunda chamada). Usa os tokens e os temas de ../style.css. */
+
+.sc-questions { gap: 26px; margin-top: 26px; }
+.sc-question { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; scroll-margin-top: 18px; }
+.sc-question > * { min-width: 0; }
+.sc-question .markdown-cell:first-child { padding-top: 28px; }
+.sc-question .markdown-cell { border-top: 4px solid var(--ink); }
+.sc-statement .section-kicker { margin-bottom: 14px; }
+.sc-verdict { font-weight: 700; }
+.sc-ok .sc-verdict { color: var(--acid-deep); }
+.sc-wrong .sc-verdict { color: var(--warning); }
+
+/* Trechos de código estáticos */
+.sc-code { margin: 6px 0 16px; max-width: 760px; box-shadow: 4px 5px 0 var(--shadow); }
+.sc-code pre { margin: 0; padding: 16px 18px; overflow-x: auto; background: var(--night); color: var(--terminal); font-size: .84rem; line-height: 1.6; }
+.sc-code pre code { padding: 0; background: none !important; color: inherit !important; font-size: inherit; }
+
+/* Tabelas do enunciado e do resultado */
+.sc-table-wrap { max-width: 100%; margin: 6px 0 16px; overflow-x: auto; }
+.sc-table { border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.sc-table th, .sc-table td { padding: 7px 14px; border: 1px solid var(--line); text-align: left; }
+.sc-table thead th { font-family: "DM Mono", monospace; font-size: .72rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.sc-table td:not(:first-child) { text-align: right; }
+
+/* Alternativas */
+.sc-options { margin: 0; border-top: 0; border-right: 0; border-bottom: 0; display: grid; gap: 8px; min-width: 0; }
+.sc-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.answer-cell label.sc-option { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: start; gap: 12px; margin: 0; padding: 11px 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 70%, transparent); color: inherit; cursor: pointer; font-family: Manrope, sans-serif; font-size: .95rem; line-height: 1.55; transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.sc-option input { margin: 4px 0 0; width: 17px; height: 17px; min-height: 0; padding: 0; accent-color: var(--acid-deep); cursor: inherit; }
+.sc-letter { font-family: "DM Mono", monospace; font-weight: 500; min-width: 1.3em; padding-top: 1px; }
+.sc-option-text code { padding: 1px 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); font-size: .86em; }
+.sc-tag { font-family: "DM Mono", monospace; font-size: .7rem; letter-spacing: .03em; white-space: nowrap; padding-top: 3px; }
+.sc-tag:empty { display: none; }
+.answer-cell label.sc-option:hover { border-color: var(--ink); transform: translateX(2px); }
+.answer-cell label.sc-option:has(input:checked) { border-color: var(--acid-deep); background: color-mix(in srgb, var(--acid) 22%, transparent); box-shadow: inset 3px 0 0 var(--acid-deep); }
+.sc-option:has(input:focus-visible) { outline: 2px solid var(--acid-deep); outline-offset: 2px; }
+
+/* Prova enviada: respostas travadas e marcação do gabarito */
+.sc-locked .answer-cell label.sc-option { cursor: default; }
+.sc-locked .answer-cell label.sc-option:hover { transform: none; }
+.sc-locked .answer-cell label.sc-option:not(:has(input:checked)):not(.sc-is-correct) { opacity: .72; }
+/* :has(input:checked) entra na especificidade; por isso o seletor repete :has() aqui para vencer o estilo de "selecionada". */
+.sc-locked .answer-cell label.sc-option.sc-is-correct,
+.sc-locked .answer-cell label.sc-option.sc-is-correct:has(input:checked) { border-color: #3f8a3a; background: rgba(77, 160, 70, .2); box-shadow: inset 4px 0 0 #3f8a3a; opacity: 1; }
+.sc-locked .answer-cell label.sc-option.sc-is-correct .sc-tag { color: #3f8a3a; font-weight: 700; }
+.sc-locked .answer-cell label.sc-option.sc-is-wrong-pick:has(input:checked) { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 16%, transparent); box-shadow: inset 4px 0 0 var(--warning); }
+.sc-locked .answer-cell label.sc-option.sc-is-wrong-pick .sc-tag { color: var(--warning); font-weight: 700; }
+.sc-comment { margin-top: 8px; padding: 12px 14px; border-left: 3px solid var(--ink); background: color-mix(in srgb, var(--paper) 80%, transparent); font-size: .9rem; line-height: 1.65; }
+.sc-comment p { margin: 0; }
+.sc-comment code { padding: 1px 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); font-size: .86em; }
+
+/* Resultado */
+.sc-result { margin-top: 26px; scroll-margin-top: 18px; }
+.sc-result-card h2 { margin-bottom: 8px; }
+.sc-result-card h2:focus { outline: none; }
+.sc-grade { font-size: 1.5em; font-weight: 700; color: var(--acid-deep); }
+.sc-grade-max { color: var(--muted); font-size: .6em; letter-spacing: 0; }
+.sc-result-meta { color: var(--muted); font-family: "DM Mono", monospace; font-size: .74rem; }
+.sc-summary tfoot th, .sc-summary tfoot td { border-top: 2px solid var(--ink); }
+.sc-summary tfoot th { text-align: right; font-family: "DM Mono", monospace; font-size: .72rem; font-weight: 500; text-transform: uppercase; }
+.sc-row-ok td:last-child { color: #3f8a3a; font-weight: 700; }
+.sc-row-wrong td:last-child { color: var(--warning); font-weight: 700; }
+.sc-summary a { color: inherit; font-weight: 700; }
+
+.sc-bottom-actions { display: flex; justify-content: flex-end; margin-top: 28px; }
+.sc-bottom-actions:has(button[hidden]) { display: none; }
+
+/* Diálogo de senha */
+.sc-dialog { width: min(480px, calc(100% - 32px)); padding: 0; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); box-shadow: 10px 11px 0 var(--shadow); }
+.sc-dialog::backdrop { background: rgba(10, 17, 13, .55); }
+.sc-dialog form { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 26px 26px 24px; }
+.sc-dialog h2 { margin: 0; font-size: 1.6rem; letter-spacing: -.03em; }
+.sc-dialog-note { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.sc-warning { margin: 0; padding: 9px 12px; border-left: 3px solid var(--warning); background: color-mix(in srgb, var(--warning) 12%, transparent); font-size: .85rem; font-weight: 700; }
+.sc-dialog .form-error { margin: -4px 0 0; }
+.sc-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.sc-dialog-actions .button { margin: 0; }
+
+@media (max-width: 760px) {
+  .answer-cell label.sc-option { grid-template-columns: auto auto minmax(0, 1fr); }
+  .sc-tag { grid-column: 3; padding-top: 0; }
+  .sc-table th, .sc-table td { padding: 6px 9px; }
+  .sc-dialog form { padding: 22px 18px; }
+}

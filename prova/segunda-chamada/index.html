@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Segunda chamada da A1 de Extração e Análise de Dados — FGV." />
+    <title>Segunda chamada A1 · Extração e Análise de Dados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css?v=20260918-code-editor-1" />
+    <link rel="stylesheet" href="./segunda-chamada.css?v=20261201-1" />
+    <script defer src="./chave.js?v=20261201-1"></script>
+    <script defer src="./app.js?v=20261201-2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Ir para a prova</a>
+    <main class="page-shell">
+      <header class="masthead">
+        <div class="masthead-topline">
+          <p class="course-label">FGV · Extração e Análise de Dados</p>
+          <div class="masthead-controls">
+            <label class="theme-control" for="theme-select"><span>Tema visual</span>
+              <select id="theme-select" aria-label="Tema visual da prova">
+                <option value="editorial">Editorial</option>
+                <option value="cybersyn">CyberSyn</option>
+                <option value="pink">Pink</option>
+                <option value="hacker">Hacker</option>
+                <option value="win98">Win98</option>
+                <option value="arcade">Arcade</option>
+                <option value="caderno">Caderno</option>
+                <option value="solarized">Solarized</option>
+                <option value="gameboy">Game Boy</option>
+                <option value="bauhaus">Bauhaus</option>
+                <option value="gugoucolabi">GugouColabi</option>
+                <option value="dracula">Dracula</option>
+              </select>
+            </label>
+            <p class="professor">Prof. Matheus C. Pestana</p>
+          </div>
+        </div>
+        <div class="masthead-title">
+          <p class="assessment-label">Segunda chamada · A1</p>
+          <h1>Laboratório de Extração e Análise de Dados<br />em <em>Python</em></h1>
+          <p class="lede">Dez questões de múltipla escolha, valendo 10,0 pontos. Marque uma alternativa em cada questão e, no final, aperte “Enviar prova”.</p>
+        </div>
+      </header>
+
+      <section id="identification" class="identification" aria-labelledby="identification-title">
+        <div class="identification-copy">
+          <p class="section-kicker">Antes de iniciar</p>
+          <h2 id="identification-title">Identificação</h2>
+          <p>Seu nome e sua matrícula aparecem no resultado e no gabarito que é baixado ao enviar.</p>
+          <p class="assessment-rule"><strong>Regras.</strong> Avaliação individual e sem consulta (nada de IA, sites, anotações ou colegas). Se houver consulta, a prova será zerada. Assinale somente uma alternativa por questão. Não há desconto por erro.</p>
+          <p class="microcopy">Suas respostas ficam salvas neste navegador enquanto você faz a prova. Não feche a aba antes de enviar.</p>
+        </div>
+        <form id="student-form">
+          <label class="identity-field">Nome completo<input id="student-name" name="name" autocomplete="name" required /></label>
+          <label class="identity-field">Matrícula<input id="student-id" name="student-id" inputmode="numeric" autocomplete="off" required /></label>
+          <button id="open-button" class="button primary" type="submit">Começar a prova →</button>
+        </form>
+      </section>
+
+      <section id="workspace" hidden aria-live="polite">
+        <div class="workspace-bar">
+          <div class="workspace-identity">
+            <p class="section-kicker">Prova em andamento</p>
+            <p class="exam-label">Segunda chamada · A1 (múltipla escolha)</p>
+            <p id="student-label" class="student-label"></p>
+          </div>
+          <div class="actions" aria-label="Ações da prova">
+            <button id="md-button" class="button text-button" type="button" hidden>Baixar gabarito .md</button>
+            <button id="submit-button" class="button export-button" type="button">Enviar prova</button>
+          </div>
+        </div>
+        <div id="progress-status" class="runtime-status" role="status"></div>
+        <section id="result" class="sc-result" hidden aria-labelledby="result-title"></section>
+        <section id="questions" class="notebook sc-questions" aria-label="Questões da prova"></section>
+        <div class="sc-bottom-actions">
+          <button id="submit-button-bottom" class="button export-button" type="button">Enviar prova</button>
+        </div>
+      </section>
+
+      <dialog id="password-dialog" class="sc-dialog" aria-labelledby="password-title">
+        <form id="password-form" method="dialog">
+          <p class="section-kicker">Envio da prova</p>
+          <h2 id="password-title">Senha para enviar</h2>
+          <p id="blank-warning" class="sc-warning" hidden></p>
+          <p class="sc-dialog-note">Depois de enviar, as respostas ficam travadas e o resultado aparece na tela. O gabarito comentado é baixado em <code>.md</code>.</p>
+          <label class="full-width">Senha<input id="submit-password" type="password" autocomplete="off" required aria-describedby="password-error" /></label>
+          <p id="password-error" class="form-error" role="alert" hidden>A senha informada não está correta.</p>
+          <div class="sc-dialog-actions">
+            <button id="cancel-button" class="button text-button" type="button">Voltar para a prova</button>
+            <button id="confirm-button" class="button primary" type="submit">Enviar e ver resultado →</button>
+          </div>
+        </form>
+      </dialog>
+
+      <footer class="footer-note">Segunda chamada · A1 · Prof. Matheus C. Pestana · FGV</footer>
+    </main>
+  </body>
+</html>
